@@ -32,10 +32,10 @@ public IOutResp ValidateName(string name)
             });
 }
 ```
-Using the example above, you can see that it is possible to declare a Failure and a Success response adding to it Status Code, Message (or messages), and a dynamic value; but you haven't seen all of OutResp can provide. It also can help you with your workflow within your application.
+Using the example above, you can see that it is possible to declare a Failure and a Success response by adding to it Status Code, Message (or messages), and a dynamic value; but you haven't seen all of OutResp can provide. It also can help you with your workflow within your application.
 
 ### Success Response
-Here's an example of how you can declare a success response using OutResp. The success response provides by default status code equals to 200-OK and `IsSuccess` properties is equals to `true`.
+Here's an example of how you can declare a successful response using OutResp. The success response provides by the default status code equals 200-OK and `IsSuccess` property is equal to `true`.
 ```csharp
 void SubmitUser()
 {
@@ -56,7 +56,7 @@ void SubmitUser()
 ```
 
 ### Failure Response
-Below you can see how to use the failure response. The failure response provides by default status code equals to 400-BadRequest and the properties `IsSuccess` is equals to `false`.
+Below you can see how to use the failure response. The failure response provides by the default status code equals to 400-BadRequest and the properties `IsSuccess` is equal to `false`.
 ```csharp
 void SubmitUser()
 {
@@ -77,7 +77,7 @@ void SubmitUser()
 ```
 
 ### Simple Responses
-If you don't want to send a data in your response _**Simple Responses**_ are perfect for you! With OutResp Simple Responses we can declare a response in just one line and OutResp will take care of the rest setting `Failure` or `Success` default values; cool huh? Here's how you can use it.
+If you don't want to send data in your response _**Simple Responses**_ are perfect for you! With OutResp Simple Responses, we can declare a response in just one line and OutResp will take care of the rest setting `Failure` or `Success` default values; cool huh? Here's how you can use it.
 ```csharp
 IOutResp ValidateName(string name)
 {
@@ -89,9 +89,20 @@ IOutResp ValidateName(string name)
 ```
 
 ### Notifications
-Notifications are for those moments where you want to have better control under you workflow. Using notifications you can log things and do validations in your workflow. Notifications won't be displayed in the final response! With that said, let's see how to implement it.
+Notifications are for those moments when you want to have better control of your workflow. Using notifications you can log things and do validations in your workflow. Notifications won't be displayed in the final response! 
+Notifications have two types: `Warning` and `Error`. If you add an `error` notification, all the properties for validations such as `IsValid` and `IsSuccess` are going to be `false`. With that said, let's see how to implement it!
+
 ```csharp
+void SubmitUser()
+{
+    var response = OutRespContract
+        .Success<dynamic>()
+        .AddNotification("User doesn't contain a last name", ENotificationType.Warning)
+        .AddMessage("Success message");
+
+    if(response.IsSuccess)
+        Console.WriteLine($"User submitted. {response.Messages}");
+    else
+        Console.WriteLine($"Error: {response.Messages}");
+}
 ```
-
-
-### Fail validations
